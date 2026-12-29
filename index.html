@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shared Video</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #101010;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  text-align: center;
+  width: 100%;
+  max-width: 390px;
+  padding: 30px;
+}
+
+.logo {
+  font-size: 35px;
+  font-weight: bold;
+  margin-bottom: 55px;
+  letter-spacing: -2px;
+}
+
+.logo span {
+  color: #ff3158;
+}
+
+h1 {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+p {
+  color: #aaa;
+  font-size: 15px;
+  margin-bottom: 35px;
+}
+
+button {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 8px;
+  background: #fe2c55;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.status {
+  color: #aaa;
+  margin-top: 20px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">Tik<span>Tok</span></div>
+
+  <h1>Someone shared a video with you</h1>
+
+  <p>Tap below to open the video</p>
+
+  <button id="openButton">OPEN VIDEO</button>
+
+  <p class="status" id="status">Shared video · 15 seconds</p>
+
+  <audio id="sound" src="tiktok_sound_15_seconds.mp3"
+         preload="auto"></audio>
+
+</div>
+
+<script>
+const button = document.getElementById("openButton");
+const sound = document.getElementById("sound");
+const status = document.getElementById("status");
+
+button.addEventListener("click", async () => {
+  try {
+    sound.currentTime = 0;
+    await sound.play();
+    button.textContent = "PLAYING...";
+    status.textContent = "Enjoy the video sound";
+
+    sound.onended = () => {
+      button.textContent = "PLAY AGAIN";
+      status.textContent = "Shared video · 15 seconds";
+    };
+  } catch (error) {
+    status.textContent = "Tap again to play the sound";
+  }
+});
+</script>
+
+</body>
+</html>
